@@ -1,0 +1,95 @@
+<!-- page3.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Our Love</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    /* Set your background image below, replace 'your-background.jpg' with your image URL or path */
+    background-image: url('your-background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  h1 {
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    margin-bottom: 20px;
+  }
+
+  /* Placeholder for images */
+  #yourPic {
+    width: 300px;
+    height: 300px;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    margin: 20px auto;
+    display: none;
+    object-fit: cover;
+    transition: all 1s ease;
+  }
+
+  /* Zoom in effect when showing image */
+  #yourPic.show {
+    display: block;
+    animation: zoomIn 1s forwards;
+  }
+
+  @keyframes zoomIn {
+    from {transform: scale(0.8);}
+    to {transform: scale(1);}
+  }
+
+  /* Button styles */
+  .btn {
+    padding: 15px 30px;
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 1.2em;
+    margin: 10px;
+    transition: all 0.2s;
+  }
+
+  /* Optional: add some overlay or effects to make buttons stand out on background */
+  /* You can customize further */
+</style>
+</head>
+<body>
+
+<h1>Our Special Moment</h1>
+
+<!-- Your picture to reveal -->
+<img id="yourPic" src="your-picture.jpg" alt="Our Photo" />
+
+<!-- Buttons -->
+<button id="missYouBtn" class="btn">I MISS YOU</button>
+<button id="letterBtn" class="btn">Letter</button>
+
+<script>
+  const missBtn = document.getElementById('missYouBtn');
+  const yourPic = document.getElementById('yourPic');
+  const letterBtn = document.getElementById('letterBtn');
+
+  // When "I MISS YOU" clicked
+  missBtn.addEventListener('click', () => {
+    yourPic.classList.add('show');
+  });
+
+  // "Letter" button always available
+  document.getElementById('letterBtn').addEventListener('click', () => {
+    window.location.href = 'page4.html';
+  });
+</script>
+
+</body>
+</html>

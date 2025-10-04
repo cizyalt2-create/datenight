@@ -1,0 +1,91 @@
+<!-- page2.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Select a Movie</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #ffe0cc);
+    text-align: center;
+    padding: 20px;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+  }
+
+  .posters {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .poster {
+    width: 200px;
+    height: 300px;
+    background-color: #ccc;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+
+  .poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+
+  .poster:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  }
+
+  #loveBtn {
+    display: none;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Select a Movie for Your Date Night</h1>
+
+<div class="posters">
+  <div class="poster" data-movie="Aashiqui 2">
+    <img src="placeholder1.jpg" alt="Movie Poster 1" />
+  </div>
+  <div class="poster" data-movie="Half Girlfriend">
+    <img src="placeholder2.jpg" alt="Movie Poster 2" />
+  </div>
+  <div class="poster" data-movie="Tu Jhoothi Main Makkaar">
+    <img src="placeholder3.jpg" alt="Movie Poster 3" />
+  </div>
+</div>
+
+<button id="loveBtn" class="btn">I LOVE YOU JAAN</button>
+
+<script>
+  const posters = document.querySelectorAll('.poster');
+  const loveBtn = document.getElementById('loveBtn');
+
+  posters.forEach(p => {
+    p.addEventListener('click', () => {
+      // You can store the selected movie if needed
+      loveBtn.style.display = 'inline-block';
+    });
+  });
+
+  document.getElementById('loveBtn').addEventListener('click', () => {
+    window.location.href = 'page3.html';
+  });
+</script>
+
+</body>
+</html>
